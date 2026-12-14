@@ -8,7 +8,7 @@ window.FEIRAO_CONFIG = {
   // Para onde a página envia as contagens de visita e clique.
   // '/api/evento' funciona quando a página é servida pelo server.mjs (ou por um túnel até ele).
   // Se a página for hospedada em outro lugar sem servidor, deixe '' para desligar.
-  EVENT_ENDPOINT: '', // GitHub Pages não tem servidor: contagem fica com a Meta (cliques no link)
+  EVENT_ENDPOINT: 'https://feirao-tech-sergipe.feirao-tech-sergipe-servidor.workers.dev/api/evento', // servidor online na Cloudflare (12_SERVIDOR_ONLINE)
 
   // Pixel da Meta. Vazio = desligado. Só é carregado depois que o visitante aceitar a medição.
   META_PIXEL_ID: '',
