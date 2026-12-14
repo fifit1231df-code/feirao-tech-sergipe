@@ -41,15 +41,28 @@
     if (!sessionStorage.getItem('ft_visita')) { sessionStorage.setItem('ft_visita', '1'); envia('visita'); }
   } catch (e) { envia('visita'); }
 
-  // Botões: link real do convite + contagem do clique.
+  // Botões, imagem principal, fotos da galeria e botão fixo: link real do convite + contagem do clique.
   var invite = CFG.INVITE_URL;
-  document.querySelectorAll('a.botao').forEach(function (a) {
+  document.querySelectorAll('a[data-cta]').forEach(function (a) {
     if (invite) a.href = invite;
     a.addEventListener('click', function () {
       envia('clique', { cta: limpa(a.getAttribute('data-cta') || '') });
       if (window.fbq && consentimento() === 'sim') window.fbq('trackCustom', 'CliqueEntrarGrupo', { posicao: a.getAttribute('data-cta') || '' });
     });
   });
+
+  // Botão fixo (celular): some enquanto um botão "Entrar no grupo" da página já está na tela.
+  var fixo = document.querySelector('a.botao.fixo');
+  var alvos = document.querySelectorAll('a.botao:not(.fixo)');
+  if (fixo && alvos.length && 'IntersectionObserver' in window) {
+    var visiveis = new Set();
+    fixo.classList.add('oculto');
+    var obs = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) visiveis.add(e.target); else visiveis.delete(e.target); });
+      fixo.classList.toggle('oculto', visiveis.size > 0);
+    });
+    alvos.forEach(function (b) { obs.observe(b); });
+  }
 
   // Vídeo: só aparece se o arquivo existir.
   var sec = document.getElementById('video');

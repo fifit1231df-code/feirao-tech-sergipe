@@ -92,3 +92,20 @@ h3{font:800 18px Inter,sans-serif;margin-bottom:6px}
 }
 @media (max-width:420px){.galeria{grid-template-columns:1fr 1fr;gap:10px}.beneficios{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Imagem principal e fotos da galeria levam direto ao grupo (14/12/2026) */
+.link-img{display:block;position:relative;color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.link-img:focus-visible{outline:3px solid var(--white);outline-offset:4px;border-radius:16px}
+.galeria .link-img figure{height:100%;transition:transform .15s,border-color .15s}
+.galeria .link-img:hover figure{transform:translateY(-3px);border-color:rgba(0,225,255,.6)}
+.hero-arte .toque{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);white-space:nowrap;padding:9px 18px;border-radius:999px;background:rgba(3,16,31,.82);border:1px solid rgba(0,225,255,.55);color:#EAF6FF;font:700 15px Rajdhani,Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.hero-arte:hover .toque{border-color:var(--cyan)}
+
+/* Botão fixo no rodapé da tela, só no celular */
+.botao.fixo{display:none}
+@media (max-width:860px){
+  .botao.fixo{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:auto;min-height:56px;font-size:22px;z-index:50}
+  body{padding-bottom:84px}
+}
+.consent{z-index:60}
+.botao.fixo{transition:opacity .2s,transform .2s}.botao.fixo.oculto{opacity:0;transform:translateY(24px);pointer-events:none}
